@@ -27,8 +27,22 @@
     .brand { color: inherit; text-decoration: none; font-size: 1.25rem; font-weight: 750; letter-spacing: -.03em; }
     .links { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; }
     .links a { font-size: .95rem; }
-    .hero { padding-block: clamp(4.5rem, 12vw, 8rem) clamp(4rem, 9vw, 7rem); max-width: 56rem; }
-    h1 { font-size: clamp(3rem, 8vw, 6.3rem); line-height: 1.02; letter-spacing: -.055em; margin: 0 0 1.5rem; max-width: 13ch; }
+    .hero { padding-block: clamp(3rem, 7vw, 5rem); }
+    .stage { position: relative; margin-top: clamp(2.5rem, 6vw, 4rem); padding-bottom: 3%; }
+    .stage .phone { position: absolute; right: 0; bottom: 0; width: 23%; }
+    img { display: block; max-width: 100%; height: auto; }
+    .pad, .phone { border: solid #0b1417; background: #0b1417; }
+    .pad { width: 90%; border-width: clamp(5px, .9vw, 11px); border-radius: clamp(14px, 2.9vw, 34px); }
+    .phone { border-width: clamp(4px, .6vw, 7px); border-radius: 13.5% / 6.4%; }
+    .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 2rem; margin-top: 2.5rem; }
+    figure { margin: 0; }
+    figcaption { margin-top: 1rem; font-weight: 650; line-height: 1.35; }
+    .steps { padding-left: 1.3rem; max-width: 68ch; }
+    .steps li { margin-bottom: .6rem; }
+    details { border-top: 1px solid #c7d7d9; padding-block: .4rem; max-width: 68ch; }
+    summary { cursor: pointer; font-weight: 650; padding-block: .7rem; min-height: 44px; }
+    summary:focus-visible { outline: 3px solid #007b80; outline-offset: 2px; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.4rem); line-height: 1.02; letter-spacing: -.055em; margin: 0 0 1.5rem; max-width: 16ch; }
     .lead { font-size: clamp(1.15rem, 2.5vw, 1.45rem); max-width: 43rem; margin: 0 0 2rem; }
     .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: .7rem 1.25rem; border-radius: .7rem; color: #fff; background: #005d62; text-decoration: none; font-weight: 700; }
     .button:hover { background: #00494d; }
@@ -42,11 +56,12 @@
     .details { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; }
     footer { border-top: 1px solid #c7d7d9; padding-block: 2rem 3rem; }
     footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-    @media (max-width: 700px) { .features, .details { grid-template-columns: 1fr; } .hero { padding-top: 4rem; } }
+    @media (max-width: 700px) { .features, .details { grid-template-columns: 1fr; } .shots { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; } }
     @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
     @media (prefers-color-scheme: dark) {
       :root { color: #e4f0f0; background: #142329; }
-      header, section, footer { border-color: #547174; }
+      header, section, footer, details { border-color: #547174; }
+      .pad, .phone { border-color: #3a5257; }
       a { color: #9de0df; }
       .button { color: #102a2e; background: #9de0df; }
       .button:hover { background: #bceeed; }
@@ -61,7 +76,7 @@
       <a class="brand" href="./">Screenhike</a>
       <div class="links">
         <a href="#features">Features</a>
-        <a href="#requirements">Requirements</a>
+        <a href="#requirements">Set up</a>
         <a href="#support">Support</a>
         <a href="privacy.html">Privacy</a>
       </div>
@@ -74,10 +89,20 @@
         <p class="lead">View and control your Mac, Windows, or Linux computer from your iPhone or iPad. Connect over your own network, without a Screenhike account or relay service.</p>
         <a class="button" href="#features">Explore Screenhike</a>
         <p class="availability">Screenhike is not yet available on the App Store.</p>
+        <div class="stage">
+          <img class="pad" src="images/ipad-1-session.webp" width="1600" height="1200" alt="Screenhike on iPad: a computer’s desktop with a trip planner, a packing list and notes, and the Screenhike toolbar below.">
+          <img class="phone" src="images/iphone-1-session.webp" width="700" height="1521" alt="Screenhike on iPhone: the same desktop, zoomed in on one window.">
+        </div>
       </div>
       <section id="features" aria-labelledby="features-title">
         <h2 id="features-title">Your screen. Your controls.</h2>
         <p>Start in Simple mode for everyday access. Use Advanced mode when you need more options.</p>
+        <div class="shots">
+          <figure><img class="phone" loading="lazy" src="images/iphone-2-computers.webp" width="700" height="1521" alt="The Computers list with favorites and groups of saved computers."><figcaption>All your computers in one place</figcaption></figure>
+          <figure><img class="phone" loading="lazy" src="images/iphone-3-keyboard.webp" width="700" height="1521" alt="The keyboard open during a session, with a row of extra keys above it."><figcaption>Esc, Tab and Command included</figcaption></figure>
+          <figure><img class="phone" loading="lazy" src="images/iphone-4-shortcuts.webp" width="700" height="1521" alt="The Shortcuts menu with Quit App, Mission Control, Spotlight and more."><figcaption>Mac shortcuts, ready to tap</figcaption></figure>
+          <figure><img class="phone" loading="lazy" src="images/iphone-5-privacy.webp" width="700" height="1521" alt="The Privacy page in Settings."><figcaption>No account. No tracking.</figcaption></figure>
+        </div>
         <div class="features">
           <div>
             <h3>Control with touch</h3>
@@ -101,7 +126,31 @@
           </div>
           <div>
             <h3>Work across your network</h3>
-            <p>Find nearby computers or use an address reachable through your network, such as a VPN or Tailscale.</p>
+            <p>Find nearby computers or use an address reachable through your network, such as a VPN or Tailscale. For Windows, you can also connect through a Remote Desktop Gateway.</p>
+          </div>
+          <div>
+            <h3>Encrypt Standard VNC</h3>
+            <p>Use Verified SSH, which checks the computer’s key before you sign in. For compatible VNC servers, you can require a verified TLS certificate instead.</p>
+          </div>
+          <div>
+            <h3>Open more than one computer</h3>
+            <p>On iPad, open each computer in its own window. Closing a window ends only the session in that window.</p>
+          </div>
+          <div>
+            <h3>Wake a sleeping computer</h3>
+            <p>Send a Wake-on-LAN message to a computer on the same local network. The computer and network must support it.</p>
+          </div>
+          <div>
+            <h3>Make it yours</h3>
+            <p>Choose the toolbar buttons and move the toolbar to any edge. Change the image quality to suit your connection.</p>
+          </div>
+          <div>
+            <h3>Dictate text</h3>
+            <p>Speak, check the text, then type it on the computer. Dictation depends on your device and language.</p>
+          </div>
+          <div>
+            <h3>Use your language</h3>
+            <p>Screenhike is available in English and 27 other language versions, including Arabic, French, German, Hebrew, Italian, Portuguese, Romanian, and Spanish.</p>
           </div>
         </div>
       </section>
@@ -109,7 +158,13 @@
         <div class="details">
           <div>
             <h2 id="requirements-title">Before you connect</h2>
-            <p>Turn on a compatible screen-sharing service on your computer. Screenhike needs a network path to it; the app does not provide a relay.</p>
+            <p>You need an iPhone or iPad with iOS or iPadOS 17 or later. Screenhike also needs a network path to your computer; the app does not provide a relay.</p>
+            <ol class="steps">
+              <li><strong>Mac:</strong> open System Settings › General › Sharing and turn on Screen Sharing.</li>
+              <li><strong>Windows:</strong> open Settings › System › Remote Desktop and turn it on. Windows Home does not include Remote Desktop hosting; use a VNC server instead.</li>
+              <li><strong>Linux:</strong> install and start a VNC server.</li>
+            </ol>
+            <p>Then open Screenhike, add the computer, and sign in with the account or VNC password for that computer.</p>
             <p>Remote Desktop encrypts the connection. Standard VNC does not encrypt screen data or input. On networks you do not control, use a trusted tunnel that reaches your computer.</p>
           </div>
           <div>
@@ -122,7 +177,11 @@
       </section>
       <section id="support" aria-labelledby="support-title">
         <h2 id="support-title">Need help?</h2>
-        <p>For help with Screenhike, <a href="https://github.com/screenhike/screenhike.github.io/issues">open a GitHub issue</a>. Issues are public. Do not include personal data, passwords, access tokens, or other credentials.</p>
+        <details><summary>Screenhike cannot find my computer</summary><p>Make sure that the computer is awake and screen sharing is on. For a computer on your local network, allow Local Network access for Screenhike in the Settings app. You can also add the computer by its address.</p></details>
+        <details><summary>How do I connect when I am away from home?</summary><p>Install a VPN such as Tailscale on both devices, then use the address that the VPN gives your computer. Do not open the VNC port on your router to the internet.</p></details>
+        <details><summary>My password does not work</summary><p>For a Mac, use the name and password of an account that is allowed in Screen Sharing settings. For a VNC server, use its VNC password. For Windows, use your Windows account password, not the PIN.</p></details>
+        <details><summary>The picture is slow or not sharp</summary><p>During the session, open Actions and choose a different image quality. Lower quality uses less data. Higher quality needs a faster network.</p></details>
+        <p>For more help, <a href="https://github.com/screenhike/screenhike.github.io/issues">open a GitHub issue</a>. Issues are public. Do not include personal data, passwords, access tokens, or other credentials.</p>
       </section>
     </div>
   </main>
