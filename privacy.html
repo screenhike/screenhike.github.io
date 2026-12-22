@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Screenhike Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: #172e35; background: #f7fafb; }
+    body { margin: 0; }
+    main { max-width: 46rem; margin: auto; padding: 3rem 1.5rem 5rem; }
+    header { border-bottom: 1px solid #abc2c4; padding-bottom: 1rem; }
+    h1 { font-size: clamp(2.2rem, 7vw, 3.5rem); letter-spacing: -.04em; line-height: 1.1; margin: 1.5rem 0; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; }
+    p, li { max-width: 70ch; }
+    li { margin-block: .8rem; }
+    a { color: #005d62; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid #007b80; outline-offset: 4px; }
+    code { overflow-wrap: anywhere; }
+    @media (prefers-color-scheme: dark) { :root { color: #e4f0f0; background: #142329; } header { border-color: #547174; } a { color: #9de0df; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a href="./">Screenhike</a></header>
+    <h1>Privacy policy</h1>
+    <p>Screenhike connects your iPhone or iPad to a computer you choose. The developer does not operate a server that receives your data. Screenhike has no account, analytics, advertising, or third-party tracking software.</p>
+    <h2>Data stored on your device</h2>
+    <ul>
+      <li><strong>Saved computers:</strong> Screenhike stores names, addresses, user names, optional Wake-on-LAN MAC addresses, and preferences on this device. iOS complete file protection applies to the saved computer records. If you turn on iCloud sync, supported settings and deletions also go to your private iCloud database.</li>
+      <li><strong>Passwords:</strong> Screenhike stores saved Screen Sharing passwords in this device's Keychain. It can read them only while the device is unlocked. They do not transfer to other devices.</li>
+      <li><strong>Verified SSH settings:</strong> for a computer that uses Verified SSH, Screenhike stores the SSH user name, port, and host-key fingerprint with the saved computer. A device key that Screenhike makes stays in this device's Keychain. Screenhike keeps an SSH password in memory for one session only. It never converts an SSH profile to a direct VNC connection.</li>
+      <li><strong>Remote Desktop settings:</strong> for a Windows PC, Screenhike stores the Windows user name, the optional domain and the port. It also stores the SHA-256 fingerprint of the certificate that you trusted. Screenhike stores a saved Windows password in this device's Keychain. A Remote Desktop profile never falls back to VNC, Bonjour, or another connection method.</li>
+      <li><strong>Tailscale discovery:</strong> Screenhike stores your tailnet ID, OAuth client ID, and client secret in the Keychain with the same protection as saved passwords. A separate local file contains only device IDs, display names, validated Tailscale addresses, and the date of the last successful refresh. This file has complete file protection. Backups exclude it. Screenhike shows the list only while the app is active, unlocked, and has access to protected data and saved computers. The list does not verify a device's identity. Unlink removes the list and the local credentials. Screenhike never saves access tokens, raw responses, or unfinished credential forms. It does not refresh the list automatically.</li>
+      <li><strong>App settings:</strong> Screenhike stores preferences on this device. Changing between Simple and Advanced mode does not change your privacy choices.</li>
+    </ul>
+    <p>The developer does not receive the locally stored data. Deleting the app removes saved computers and settings from this device. It does not remove saved computer data from iCloud. You can remove saved passwords and Tailscale credentials in the app.</p>
+    <h2>Data sent to your computer</h2>
+    <p>Screenhike receives screen images from the connected computer. It sends your keyboard input, pointer input, and the dictated text you choose to type.</p>
+    <p>In Standard VNC, Shared Clipboard is off by default for each computer. If you turn it on, Screenhike can automatically exchange clipboard text, including passwords. It can send changed text when you connect or return to the app. Screenhike limits automatic sends to 256 KB. Text copied automatically from the computer stays on this device and expires after two minutes.</p>
+    <p>Standard VNC does not encrypt screen data or input. A macOS account sign-in encrypts only the sign-in exchange. On networks you do not control, use a trusted tunnel that reaches the computer. The computer's name or IP address does not prove that Tailscale protects the connection.</p>
+    <p>Saved passwords and Shared Clipboard permissions, including image sharing, do not transfer to a different recipient, connection method, duplicate profile, or Bonjour fallback.</p>
+    <p>High Performance requires encrypted Apple SRP. It does not fall back to Standard VNC. Curtain Mode, Clipboard Actions, and File Transfers are off by default. Each requires separate permission for this computer. These permissions do not transfer to a different recipient, connection method, or duplicate profile.</p>
+    <p>In High Performance sessions, Screenhike sends or copies clipboard text only when you choose Send Clipboard to Mac or Get Clipboard from Mac. Each action can transfer up to 256 KB of text, including passwords. Text you copy from the Mac stays on this device. It does not go to Universal Clipboard.</p>
+    <p>File transfers start only when you drag or drop files. Screenhike stores downloads temporarily on this device. When the session ends, it deletes downloads still listed in the session. After an unexpected quit, it deletes those files the next time you connect with File Transfers allowed. Copies you save or share remain unchanged. When input pauses, Screenhike cancels transfers in progress.</p>
+    <p>In Standard VNC, Audio and File Transfers are off by default for each computer. Each requires separate permission for this computer. These permissions do not transfer to a different recipient, connection method, or duplicate profile.</p>
+    <p>With Audio on, Screenhike receives sound from QEMU and UTM servers and plays it on this device. Screenhike does not record or store the sound.</p>
+    <p>With File Transfers on, Screenhike asks the server for access only when you open File Transfers. It sends folder paths that you open and files that you upload. It receives folder lists and files that you download. Screenhike stores downloads in a temporary folder on this device. When the session ends, it deletes downloads that you did not save. After an unexpected quit, it deletes those folders the next time you download a file. Copies you save or share remain unchanged. Standard VNC does not encrypt these transfers.</p>
+    <p>Remote Desktop encrypts screen data, input, and the sign-in with TLS. Screenhike sends the PC user name and password only after the PC shows the certificate that you trusted. The connection check opens the encrypted connection, reads the certificate, and closes before sign-in. It does not send a user name or password.</p>
+    <p>If you use a Remote Desktop gateway, Screenhike asks for its password separately. It keeps that password in memory for the session and asks you to verify the gateway certificate. The gateway password is not saved or synced.</p>
+    <p>Remote Desktop text clipboard sharing, image clipboard sharing, and audio are off by default. Text and images have separate clipboard approvals. Each approval is specific to the saved destination. Shared text can include passwords, and shared images can show private information. Audio plays sound from the PC on this device. Remote Desktop does not share printers.</p>
+    <p>Remote Desktop shares only the files that you choose with <strong>Share Files</strong>. The PC gets copies, and it can read, change, and delete them. Screenhike keeps the copies on this device in encrypted storage that is not in backups. When you stop sharing or the session ends, Screenhike keeps the files that the PC changed until you save or discard them. It then deletes the copies. The original files change only if you save the PC's version.</p>
+    <p>If you turn on connection statistics, Screenhike calculates them on this device. It does not store or send them.</p>
+    <h2>Data sent to third parties</h2>
+    <ul>
+      <li><strong>iCloud sync (optional):</strong> Sync is off by default. If you turn it on, Screenhike sends supported saved computer settings to your private iCloud database. These include names, addresses, user names, and connection settings. Screenhike also sends changes and deletions. Passwords, trusted identities, and sharing permissions do not sync. Changes to a Remote Desktop gateway route and deletions of gateway profiles need review on each device. A deletion or changed destination can remove a local password or permissions on another device. Turning sync off does not delete iCloud data. A change already sent to iCloud may still complete. Apple's privacy policy applies.</li>
+      <li><strong>Tailscale (optional):</strong> Screenhike contacts <code>api.tailscale.com</code> only when you select Link or Refresh. It sends the OAuth client ID and secret over HTTPS to request a temporary token. It uses the token to list devices in your tailnet. It does not poll for changes. Tailscale's privacy policy applies to this request.</li>
+      <li><strong>Apple speech recognition (optional):</strong> dictation uses on-device recognition when available. Otherwise, Apple's speech recognition service may receive your audio. Apple's privacy policy applies.</li>
+      <li><strong>Apple App Store:</strong> Apple handles payment for the app before download. Screenhike has no in-app purchases and does not ask for payment details.</li>
+    </ul>
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Local Network:</strong> Screenhike uses Bonjour to find computers on your network. It uses the local network to connect to computers.</li>
+      <li><strong>Microphone and Speech Recognition:</strong> Screenhike uses these permissions only for dictation.</li>
+      <li><strong>Face ID:</strong> Screenhike checks your identity for App Lock and before Type Password sends a saved password to your computer.</li>
+    </ul>
+    <p>You can change these permissions at any time in the Settings app.</p>
+    <h2>Home Screen and Shortcuts</h2>
+    <p>Home Screen favorites are off by default. If you turn them on, Quick Actions show favorite and recent computer names. Shortcuts can show saved computer names. They use an identifier, not a password.</p>
+    <h2>Children</h2>
+    <p>The developer does not target Screenhike at children and does not knowingly collect data from anyone.</p>
+    <h2>Contact and changes</h2>
+    <p>For privacy questions, <a href="https://github.com/screenhike/screenhike.github.io/issues">open a GitHub issue</a>. Issues are public. Do not include personal data or credentials.</p>
+    <p>If this policy changes, the developer will publish the new version at the same address with a new effective date.</p>
+    <p>Effective date: December 22, 2026.</p>
+  </main>
+</body>
+</html>
